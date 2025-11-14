@@ -1,0 +1,22 @@
+{
+  "name": "bridge-protocol-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Bridge Protocol - Evidence-based dialogue platform for bridging divides",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": ["peacebuilding", "dialogue", "mediation", "conflict-resolution"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0",
+    "natural": "^6.10.0",
+    "sentiment": "^5.0.2"
+  }
+}
