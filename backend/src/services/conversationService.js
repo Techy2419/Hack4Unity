@@ -137,10 +137,16 @@ class ConversationService {
     }
 
     // Active listening rule: After receiving a message, the other person must summarize
+    // EXCEPT for very short messages or highly toxic ones (AI handles those)
     if (messageType === 'message') {
       const otherParticipant = conversation.participants.find(p => p.userId !== userId);
       if (otherParticipant) {
-        conversation.requiresSummary.set(otherParticipant.userId, messageObj.id);
+        // Skip summarization for short messages (< 20 chars) or highly toxic messages
+        const skipSummarization = message.length < 20 || (analysis && analysis.toxicityLevel === 'high');
+
+        if (!skipSummarization) {
+          conversation.requiresSummary.set(otherParticipant.userId, messageObj.id);
+        }
       }
     }
 

@@ -125,12 +125,15 @@ class NLPService {
     const overlap = summaryFiltered.filter(token => originalFiltered.includes(token));
     const overlapRatio = overlap.length / Math.max(originalFiltered.length, 1);
 
-    // Check length
+    // Check length - minimum is proportional to original message
     const lengthRatio = summary.length / original.length;
-    const isAppropriateLength = lengthRatio >= 0.3 && lengthRatio <= 1.2;
+    const isAppropriateLength = lengthRatio >= 0.3 && lengthRatio <= 1.5;
+
+    // For short messages, require at least 10 chars; for longer ones, 30% of original
+    const minSummaryLength = Math.min(10, original.length * 0.3);
 
     return {
-      isValid: overlapRatio >= 0.3 && isAppropriateLength && summary.length > 15,
+      isValid: overlapRatio >= 0.3 && isAppropriateLength && summary.length >= minSummaryLength,
       overlapRatio,
       lengthRatio,
       feedback: this.getSummaryFeedback(overlapRatio, isAppropriateLength, summary.length)
@@ -154,11 +157,11 @@ class NLPService {
    * Get feedback on summary quality
    */
   getSummaryFeedback(overlapRatio, isAppropriateLength, length) {
-    if (length < 15) {
-      return 'Your summary is too short. Try to capture more of what was said.';
+    if (length < 10) {
+      return 'Your summary is too short. Add a few more words to show you understood.';
     }
     if (!isAppropriateLength) {
-      return 'Your summary should be roughly the same length as the original message.';
+      return 'Try matching the length of the original message more closely.';
     }
     if (overlapRatio < 0.2) {
       return 'Your summary seems to miss key points. Try to use similar language to show understanding.';
